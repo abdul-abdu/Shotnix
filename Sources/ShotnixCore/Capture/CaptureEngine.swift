@@ -2429,6 +2429,9 @@ final class RecordingControlsWindow: NSWindow {
             session.addInput(input)
 
             let output = AVCaptureAudioDataOutput()
+            // The recording's own format: a device's native one can be 24-bit
+            // (many USB wireless mics), which the meter can't read.
+            output.audioSettings = RecordingMicrophone.sampleSettings
             let delegate = MicrophoneLevelMonitor { [weak self] level in
                 self?.microphoneLevelMeter.setLevel(level)
             }
